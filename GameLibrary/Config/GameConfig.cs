@@ -53,6 +53,11 @@ namespace GameLibrary_Data.Config
                     Genre = "First-person shooter",
                     DeveloperId = 2
                 });
+            builder
+                .HasOne(x=>x.User)
+                .WithMany(x=>x.Games)
+                .HasForeignKey(x=>x.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

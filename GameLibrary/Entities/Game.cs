@@ -41,5 +41,8 @@ namespace GameLibrary_Data.Entities
 
         public ICollection<GamePlatform> GamePlatforms { get; set; } = new List<GamePlatform>();
 
+        public int? UserId { get; set; }
+        public User? User { get; set; }
+
     }
 }

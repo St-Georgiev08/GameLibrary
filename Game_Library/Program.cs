@@ -1,6 +1,8 @@
 using Game_Library_Core.Interfeces;
 using GameLibrary_Core.Services;
 using GameLibrary_Data;
+using GameLibrary_Data.Entities;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,7 +13,9 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<GameLibraryDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
-
+builder.Services.AddIdentity<User, IdentityRole<Guid>>()
+    .AddEntityFrameworkStores<GameLibraryDbContext>()
+    .AddDefaultTokenProviders();
 builder.Services.AddScoped<IDeveloperService, DeveloperService>();
 builder.Services.AddScoped<IPlatformService, PlatformService>();
 builder.Services.AddScoped<IGameService, GameService>();

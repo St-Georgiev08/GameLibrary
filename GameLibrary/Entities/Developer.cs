@@ -24,7 +24,7 @@ namespace GameLibrary_Data.Entities
 
         public bool IsDeleted { get; set; }
 
-
-        public ICollection<Game> Games { get; set; }
+        public ICollection<User> Users { get; set; } = new List<User>();
+        public ICollection<Game> Games { get; set; } = new List<Game>();
     }
 }

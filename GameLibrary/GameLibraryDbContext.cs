@@ -19,6 +19,7 @@ namespace GameLibrary_Data
         public DbSet<Developer> Developers { get; set; }
         public DbSet<Platform> Platforms { get; set; }
         public DbSet<GamePlatform> GamePlatforms { get; set; }
+        public DbSet<User> Users { set; get; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -28,6 +29,7 @@ namespace GameLibrary_Data
             modelBuilder.ApplyConfiguration(new GameConfig());
             modelBuilder.ApplyConfiguration(new GamePlatformConfig());
             modelBuilder.ApplyConfiguration(new PlatformConfig());
+            modelBuilder.ApplyConfiguration(new UserConfig());
         }
     }
 }

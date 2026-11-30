@@ -49,6 +49,8 @@ namespace GameLibrary_Data.Config
                     Email = "",
                     IsDeleted = false
                 });
+
+            
         }
     }
 }
