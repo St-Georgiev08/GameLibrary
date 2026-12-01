@@ -10,8 +10,7 @@ namespace GameLibrary_Data.Entities
     public class User: IdentityUser<Guid>
     {
         public int UserId { get; set; }
-        public string FirstName { get; set; } = string.Empty;
-        public string LastName { get; set; } = string.Empty;
+        public string Username { set; get; } = string.Empty;
         public string PasswordHashed { set; get; } = string.Empty;
         public string Email { set; get; } = string.Empty;
 

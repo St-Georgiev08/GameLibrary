@@ -15,9 +15,9 @@ namespace GameLibrary_Data.Config
         {
             builder.HasKey(x=>x.UserId);
 
-            builder.Property(x => x.FirstName).IsRequired().HasMaxLength(100);
-            builder.Property(x => x.LastName).IsRequired().HasMaxLength(100);
-            builder.Property(x => x.LastName).IsRequired().HasMaxLength(250);
+            builder.Property(x => x.Username).IsRequired().HasMaxLength(100);
+            builder.Property(x => x.Email).IsRequired().HasMaxLength(250);
+            builder.HasIndex(x=>x.Email).IsUnique();
 
             builder
                 .HasOne(x => x.Developer)

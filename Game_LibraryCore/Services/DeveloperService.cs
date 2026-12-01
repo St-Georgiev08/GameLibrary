@@ -107,7 +107,7 @@ namespace GameLibrary_Core.Services
 
             if (foundedYear.HasValue)
             {
-                query = query.Where(d => d.FoundedYear == foundedYear.Value);
+                query = query.Where(d => d.FoundedYear >= foundedYear.Value);
             }
 
             query = sortOrder switch

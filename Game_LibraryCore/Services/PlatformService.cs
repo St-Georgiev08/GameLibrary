@@ -18,6 +18,8 @@ namespace GameLibrary_Core.Services
         public async Task<List<Platform>> GetAllAsync()
         {
             return await context.Platforms
+                .Include(x=>x.GamePlatforms)
+                .ThenInclude(gp => gp.Game)
                 .AsNoTracking()
                 .OrderBy(p => p.Name)
                 .ToListAsync();
